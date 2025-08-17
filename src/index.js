@@ -1,0 +1,12 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import bookRoutes from './routes/books.js';
+import userRoutes from './routes/users.js';
+dotenv.config();
+const app = express();
+app.use(express.json());
+mongoose.connect(process.env.MONGO_URI).then(()=>console.log('DB connected'));
+app.use('/api/books', bookRoutes);
+app.use('/api/users', userRoutes);
+app.listen(process.env.PORT||5021, ()=>console.log('Library API running'));
